@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="eventService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="PurchaseRequests" EntityType="eventService.PurchaseRequests"/>
+        <ActionImport Name="createPurchaseRequest" Action="eventService.createPurchaseRequest"/>
+      </EntityContainer>
+      <EntityType Name="PurchaseRequests">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="requesterId" Type="Edm.String"/>
+        <Property Name="itemDescription" Type="Edm.String"/>
+        <Property Name="quantity" Type="Edm.Int32"/>
+      </EntityType>
+      <Action Name="createPurchaseRequest" IsBound="false">
+        <Parameter Name="requesterId" Type="Edm.String"/>
+        <Parameter Name="itemDescription" Type="Edm.String"/>
+        <Parameter Name="quantity" Type="Edm.Int32"/>
+        <ReturnType Type="Edm.String"/>
+      </Action>
+      <Annotations Target="eventService.PurchaseRequests/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

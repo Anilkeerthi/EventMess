@@ -1,0 +1,57 @@
+@server=http://localhost:4004
+@username=alice
+@password=
+
+
+### PurchaseRequests
+# @name PurchaseRequests_GET
+GET {{server}}/odata/v4/event/PurchaseRequests
+Authorization: Basic {{username}}:{{password}}
+
+
+### PurchaseRequests
+# @name PurchaseRequests_POST
+POST {{server}}/odata/v4/event/PurchaseRequests
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "60545039-1c08-43a1-83ad-03ea173a536f",
+  "requesterId": "requesterId-6054503",
+  "itemDescription": "itemDescription-6054503",
+  "quantity": 20
+}
+
+
+### PurchaseRequests
+# @name PurchaseRequests_PATCH
+PATCH {{server}}/odata/v4/event/PurchaseRequests/60545039-1c08-43a1-83ad-03ea173a536f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "60545039-1c08-43a1-83ad-03ea173a536f",
+  "requesterId": "requesterId-6054503",
+  "itemDescription": "itemDescription-6054503",
+  "quantity": 20
+}
+
+
+### PurchaseRequests
+# @name PurchaseRequests_DELETE
+DELETE {{server}}/odata/v4/event/PurchaseRequests/60545039-1c08-43a1-83ad-03ea173a536f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### createPurchaseRequest
+# @name createPurchaseRequest_POST
+POST {{server}}/odata/v4/event/createPurchaseRequest
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "requesterId": "requesterId-16",
+  "itemDescription": "Test4",
+  "quantity": 11
+}

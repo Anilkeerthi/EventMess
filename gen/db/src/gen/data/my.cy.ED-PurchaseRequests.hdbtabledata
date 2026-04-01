@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "MY_CY_ED_PURCHASEREQUESTS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "my.cy.ED-PurchaseRequests.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "ID",
+          "REQUESTERID",
+          "ITEMDESCRIPTION",
+          "QUANTITY"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "ID": "ID",
+        "REQUESTERID": "requesterId",
+        "ITEMDESCRIPTION": "itemDescription",
+        "QUANTITY": "quantity"
+      }
+    }
+  ]
+}

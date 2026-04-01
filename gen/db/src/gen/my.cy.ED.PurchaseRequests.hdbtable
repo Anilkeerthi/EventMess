@@ -1,0 +1,7 @@
+COLUMN TABLE my_cy_ED_PurchaseRequests (
+  ID NVARCHAR(36) NOT NULL,
+  requesterId NVARCHAR(5000),
+  itemDescription NVARCHAR(5000),
+  quantity INTEGER,
+  PRIMARY KEY(ID)
+)

@@ -1,0 +1,6 @@
+VIEW eventService_PurchaseRequests AS SELECT
+  PurchaseRequests_0.ID,
+  PurchaseRequests_0.requesterId,
+  PurchaseRequests_0.itemDescription,
+  PurchaseRequests_0.quantity
+FROM my_cy_ED_PurchaseRequests AS PurchaseRequests_0
